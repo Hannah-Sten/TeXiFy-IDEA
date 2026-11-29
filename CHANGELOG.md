@@ -6,6 +6,7 @@
 
 ### Fixed
 * Improve project file scan for fileset building
+* Fix CycleInitializationException when migration legacy run configuration
 
 ## [1.1.2] - 2026-11-21
 

@@ -163,7 +163,7 @@ class LatexRunConfiguration(
     }
 
     override fun writeExternal(element: Element) {
-        resolvePendingLegacyAuxStepsIfNeeded()
+        // Don't resolvePendingLegacyAuxStepsIfNeeded here to avoid CycleInitializationException on RunManager
         super<RunConfigurationBase>.writeExternal(element)
     }
 
