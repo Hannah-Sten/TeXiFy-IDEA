@@ -15,6 +15,7 @@ import com.intellij.openapi.vfs.LocalFileSystem
 import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.openapi.vfs.findFileOrDirectory
 import com.intellij.psi.PsiFile
+import com.intellij.psi.search.FileTypeIndex
 import com.intellij.psi.search.FilenameIndex
 import com.intellij.psi.search.GlobalSearchScope
 import com.intellij.psi.search.ProjectScope
@@ -184,16 +185,21 @@ object LatexProjectStructure {
                 }
             }
         }
-        // deal with the remaining files, or we can just ignore them?
-        val projectFileIndex = ProjectFileIndex.getInstance(project)
-        projectFileIndex.iterateContent { vf ->
-            if (vf.fileType == LatexFileType && vf !in processedFiles) {
+        // deal with the remaining files using the index to avoid scanning all project files
+        val latexFiles = try {
+            FileTypeIndex.getFiles(LatexFileType, project.contentSearchScope)
+        }
+        catch (_: Exception) {
+            emptyList()
+        }
+
+        for (vf in latexFiles) {
+            if (vf.isValid && vf !in processedFiles) {
                 // this is a standalone file, not included in any fileset yet
                 val fileset = buildFilesetFromRoot(vf, project, projectInfo)
                 allFilesetInfo.add(fileset)
                 processedFiles.addAll(fileset.files)
             }
-            true
         }
 
         // final processing
