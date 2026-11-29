@@ -105,4 +105,20 @@ class LatexFilesetTest : BasePlatformTestCase() {
         assertEquals(1, fileset.filesets.size)
         assertEquals(expected, fileset.filesets.first().files)
     }
+
+    fun testStandaloneFile() {
+        val standalone = myFixture.addFileToProject(
+            "standalone.tex",
+            """
+                \section{Standalone}
+                Some text without documentclass.
+            """.trimIndent()
+        )
+        myFixture.updateFilesets()
+        val fileset = LatexProjectStructure.getFilesets(myFixture.project)!!
+        val expected = filesetOf(standalone)
+        assertEquals(expected, fileset.mapping.keys)
+        assertEquals(1, fileset.filesets.size)
+        assertEquals(expected, fileset.filesets.first().files)
+    }
 }

@@ -5,6 +5,7 @@
 ### Added
 
 ### Fixed
+* Improve project file scan for fileset building
 
 ## [1.1.2] - 2026-11-21
 
